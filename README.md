@@ -1,29 +1,55 @@
-# Săn Việc Video Sản Phẩm
+# Product Video Lead Hunter
+
+Free tool by Chibi Tỉnh Bơ: score shop leads, write DM/email pitches
+(English/Vietnamese) for a $5 trial product video, get 3 tailored hooks per
+niche, an 8-second script, a 3-touch follow-up sequence, objection replies,
+and a lead pipeline stored in your browser (localStorage) with CSV export.
+
+**English-first UI** with a Tiếng Việt toggle (top right). Your language
+choice is remembered; the pitch language follows the UI language and can be
+changed per lead.
+
+Live: https://jandj-glitch.github.io/san-viec-video-san-pham/
+
+## Why this tool (brainstorm 25/12/2026)
+
+Earlier tools (Product Video, UGC Hook, Thumbnail, Edit 9:16) help *make*
+videos. The gap is *selling*: no clients yet after 5 shop emails, X replies,
+Reddit and Product Hunt. The problem isn't samples — it's picking the right
+leads and pitching the right way:
+
+1. **Pick leads by buying signals** (running ads, upcoming sale, price
+   questions in comments, no 9:16 video) instead of pitching volume.
+   Score ≥70 pitch today, <45 skip.
+2. **Lead with one tailored idea** for their exact product, never a bare
+   price list.
+3. **Low-risk trial**: one 8s 9:16 video, captions, 1 revision, 24h — $5.
+4. **Follow up with value** (new hook/demo), max 3 touches then stop —
+   anti-spam.
+5. **Measurable pipeline**: lead statuses + CSV, so reply rate can improve.
+6. **Ask for referrals** after the first order: one client introducing
+   2 shops in the niche beats 100 cold DMs.
+
+## Use
+
+Open `index.html` in a browser (or the GitHub Pages link above).
+No data is sent anywhere; leads live in your browser's localStorage.
+
+Current prices: trial video $5 · design $5 · 5 designs $10.
+Samples: https://www.youtube.com/@chibitinhbo
+
+---
+
+## Tiếng Việt
 
 Tool miễn phí của Chibi Tỉnh Bơ: chấm điểm lead shop, viết pitch DM/email
-(VN/EN) cho gói video sản phẩm thử 5 USD, 3 hook riêng theo ngành, kịch bản
+(EN/VI) cho gói video sản phẩm thử 5 USD, 3 hook riêng theo ngành, kịch bản
 8 giây, chuỗi follow-up 3 chạm, câu trả lời khi bị từ chối, và pipeline lead
 lưu trên trình duyệt (localStorage) + xuất CSV.
 
-## Vì sao tool này (brainstorm 25/12/2026)
-
-Các tool trước (Video Sản Phẩm, Hook UGC, Thumbnail, Edit 9:16) giúp *làm*
-video. Khoảng trống là *bán*: chưa có khách nào sau khi chào 5 email shop,
-reply X, Reddit, Product Hunt. Vấn đề không thiếu mẫu — thiếu chọn đúng lead
-và chào đúng cách:
-
-1. **Chọn lead theo tín hiệu mua** (đang chạy ads, sắp sale, comment hỏi giá,
-   chưa có video 9:16) thay vì chào đông. Điểm ≥70 chào ngay, <45 bỏ.
-2. **Chào bằng ý tưởng riêng** cho đúng sản phẩm của họ, không gửi bảng giá trần.
-3. **Gói thử rủi ro thấp**: 1 video 8s 9:16, caption, sửa 1 lần, giao 24h — 5 USD.
-4. **Follow-up thêm giá trị** (hook/demo mới), tối đa 3 chạm rồi dừng — chống spam.
-5. **Pipeline đo được**: trạng thái từng lead + CSV, biết tỉ lệ trả lời để cải tiến.
-6. **Xin giới thiệu** sau đơn đầu: 1 khách giới thiệu 2 shop cùng ngành > 100 DM lạnh.
-
-## Dùng
-
-Mở `index.html` trên trình duyệt (hoặc GitHub Pages khi repo được tạo).
-Không gửi dữ liệu đi đâu; lead lưu localStorage của trình duyệt.
+Giao diện **tiếng Anh mặc định**, bấm nút **Tiếng Việt** góc trên bên phải
+để chuyển; lựa chọn được ghi nhớ, ngôn ngữ pitch đi theo giao diện và đổi
+được cho từng lead.
 
 Giá hiện hành: video thử 5 USD · design 5 USD · bộ 5 design 10 USD.
 Mẫu: https://www.youtube.com/@chibitinhbo

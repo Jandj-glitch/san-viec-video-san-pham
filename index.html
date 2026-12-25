@@ -1,12 +1,15 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Săn Việc Video Sản Phẩm — chấm lead, viết pitch, follow-up | Chibi Tỉnh Bơ</title>
-<meta name="description" content="Nhập shop/sản phẩm → chấm điểm lead, 3 hook riêng, pitch DM/email VN-EN gói thử 5 USD, chuỗi follow-up và trả lời từ chối. Miễn phí, lưu trên trình duyệt.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Video Lead Hunter — score leads, write pitches, follow up | Chibi Tỉnh Bơ</title>
+<meta name="description" content="Enter a shop/product → lead score, 3 tailored hooks, DM/email pitch (EN/VI) for a $5 trial product video, 3-touch follow-up and objection replies. Free, stored in your browser.">
 <style>
 :root{--ink:#191423;--mut:#655d73;--bg:#fff8f1;--card:#fff;--line:#eadfd2;--pink:#ff5d8f;--vio:#7c3aed;--amber:#f59e0b;--ok:#0f766e;--bad:#b91c1c}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(900px 420px at 15% -5%,#ffe3ee,transparent),radial-gradient(800px 400px at 95% 0,#e9e2ff,transparent),var(--bg);line-height:1.55}
 .wrap{max-width:1060px;margin:auto;padding:22px 16px 60px}
 .hero{padding:26px 4px 8px}.badge{display:inline-block;background:#191423;color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.04em}
+.langtoggle{float:right;display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
+.langtoggle button{background:transparent;color:var(--mut);padding:6px 14px;font-size:14px}
+.langtoggle button.on{background:#191423;color:#fff}
 h1{font-size:clamp(30px,5.4vw,52px);line-height:1.05;margin:14px 0 8px}h1 span{background:linear-gradient(90deg,var(--pink),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--mut);max-width:760px;font-size:17px}.cta{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
@@ -29,94 +32,220 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:#191423;color:#fff;padding:11px 18px;border-radius:999px;transition:.25s;z-index:9}.toast.show{transform:translateX(-50%)}
 footer{color:var(--mut);font-size:14px;margin-top:28px}a{color:var(--vio)}
 </style></head><body><div class="wrap">
-<header class="hero"><span class="badge">CHIBI TỈNH BƠ · VIDEO SẢN PHẨM 5 USD</span>
-<h1>Săn việc video sản phẩm,<br><span>đừng chào mò nữa.</span></h1>
-<p class="sub">Nhập một shop thật → tool chấm điểm lead, viết 3 hook riêng cho sản phẩm của họ, pitch DM/email tiếng Việt + English, chuỗi follow-up 3 chạm và câu trả lời khi bị từ chối. Dữ liệu chỉ lưu trên trình duyệt của bạn.</p>
-<div class="cta"><button class="pri" onclick="document.getElementById('shop').focus()">Chấm một lead →</button>
-<button class="ghost" onclick="demo()">Xem demo mẫu</button>
-<a href="https://www.youtube.com/@chibitinhbo" target="_blank" rel="noopener"><button class="ghost">Mẫu video ↗</button></a></div>
-<div class="kpis"><div class="kpi"><b id="kLead">0</b>lead đã lưu</div><div class="kpi"><b id="kHot">0</b>lead nóng ≥70</div><div class="kpi"><b id="kSent">0</b>đã chào</div><div class="kpi"><b>5 USD</b>gói video thử</div></div>
+<header class="hero">
+<div class="langtoggle" role="group" aria-label="Language / Ngôn ngữ">
+<button id="uiEn" class="on" onclick="setUI('en')">EN</button><button id="uiVi" onclick="setUI('vi')">Tiếng Việt</button></div>
+<span class="badge" data-i="badge"></span>
+<h1 data-i="h1"></h1>
+<p class="sub" data-i="sub"></p>
+<div class="cta"><button class="pri" data-i="ctaScore" onclick="document.getElementById('shop').focus()"></button>
+<button class="ghost" data-i="ctaDemo" onclick="demo()"></button>
+<a href="https://www.youtube.com/@chibitinhbo" target="_blank" rel="noopener"><button class="ghost" data-i="ctaSamples"></button></a></div>
+<div class="kpis"><div class="kpi"><b id="kLead">0</b><span data-i="kLead"></span></div><div class="kpi"><b id="kHot">0</b><span data-i="kHot"></span></div><div class="kpi"><b id="kSent">0</b><span data-i="kSent"></span></div><div class="kpi"><b>$5</b><span data-i="kPrice"></span></div></div>
 </header>
 
 <div class="grid">
-<section class="card"><h2>1 · Lead này có đáng chào không?</h2>
-<label>Tên shop / brand *<input id="shop" placeholder="VD: Shop mỹ phẩm ABC"></label>
-<div class="row"><div><label>Sản phẩm chủ lực *<input id="product" placeholder="VD: serum vitamin C 30ml"></label></div>
-<div><label>Ngành<select id="niche"><option>làm đẹp</option><option>thời trang</option><option>ăn uống</option><option>đồ gia dụng</option><option>công nghệ</option><option>thú cưng</option><option>du lịch / dịch vụ</option><option>khác</option></select></label></div></div>
-<div class="row"><div><label>Kênh chào<select id="channel"><option>DM Instagram/TikTok</option><option>Email doanh nghiệp</option><option>Facebook Page</option><option>X / Twitter</option><option>Reddit / cộng đồng</option></select></label></div>
-<div><label>Ngôn ngữ pitch<select id="lang"><option value="vi">Tiếng Việt</option><option value="en">English</option></select></label></div></div>
-<label>Nỗi đau / điểm yếu thấy được <small>(càng cụ thể càng dễ chốt)</small><input id="pain" placeholder="VD: toàn ảnh tĩnh, chưa có video 9:16, hook yếu"></label>
-<label>Điểm mạnh của sản phẩm<input id="plus" placeholder="VD: giá tốt, freeship, review 4.9, đang sale"></label>
+<section class="card"><h2 data-i="s1"></h2>
+<label><span data-i="fShop"></span><input id="shop" data-ph="phShop"></label>
+<div class="row"><div><label><span data-i="fProduct"></span><input id="product" data-ph="phProduct"></label></div>
+<div><label><span data-i="fNiche"></span><select id="niche">
+<option value="beauty" data-i="nBeauty"></option><option value="fashion" data-i="nFashion"></option><option value="food" data-i="nFood"></option><option value="home" data-i="nHome"></option><option value="tech" data-i="nTech"></option><option value="pet" data-i="nPet"></option><option value="travel" data-i="nTravel"></option><option value="other" data-i="nOther"></option></select></label></div></div>
+<div class="row"><div><label><span data-i="fChannel"></span><select id="channel">
+<option value="Instagram/TikTok DM" data-i="cDm"></option><option value="Business email" data-i="cEmail"></option><option value="Facebook Page" data-i="cFb"></option><option value="X / Twitter" data-i="cX"></option><option value="Reddit / community" data-i="cReddit"></option></select></label></div>
+<div><label><span data-i="fLang"></span><select id="lang"><option value="en">English</option><option value="vi">Tiếng Việt</option></select></label></div></div>
+<label><span data-i="fPain"></span> <small data-i="fPainHint"></small><input id="pain" data-ph="phPain"></label>
+<label><span data-i="fPlus"></span><input id="plus" data-ph="phPlus"></label>
 <div class="checks" id="signals">
-<label><input type="checkbox" value="18"> Đang chạy quảng cáo / đăng bài bán hàng đều</label>
-<label><input type="checkbox" value="16"> Chưa có video dọc 9:16 tử tế (cơ hội rõ)</label>
-<label><input type="checkbox" value="14"> Có sản phẩm mới / sắp sale / ra mắt</label>
-<label><input type="checkbox" value="12"> Có email/DM doanh nghiệp công khai, liên hệ được</label>
-<label><input type="checkbox" value="12"> Quy mô vừa: đủ tiền trả, chưa có đội media riêng</label>
-<label><input type="checkbox" value="10"> Đã từng dùng UGC / creator / video AI</label>
-<label><input type="checkbox" value="10"> Tương tác thật: comment hỏi giá, mua ở đâu</label>
-<label><input type="checkbox" value="8"> Mùa cao điểm của ngành sắp tới</label>
+<label><input type="checkbox" value="18"> <span data-i="sig1"></span></label>
+<label><input type="checkbox" value="16"> <span data-i="sig2"></span></label>
+<label><input type="checkbox" value="14"> <span data-i="sig3"></span></label>
+<label><input type="checkbox" value="12"> <span data-i="sig4"></span></label>
+<label><input type="checkbox" value="12"> <span data-i="sig5"></span></label>
+<label><input type="checkbox" value="10"> <span data-i="sig6"></span></label>
+<label><input type="checkbox" value="10"> <span data-i="sig7"></span></label>
+<label><input type="checkbox" value="8"> <span data-i="sig8"></span></label>
 </div>
-<div class="cta"><button class="pri" onclick="gen()">Chấm điểm + viết pitch</button><button class="ghost" onclick="saveLead()">Lưu lead</button></div>
-<p class="note"><b>Luật chống spam:</b> chỉ chào nơi có liên hệ công khai, cá nhân hoá từng shop, tối đa 3 chạm rồi dừng. Không chào hàng loạt giống hệt nhau.</p>
+<div class="cta"><button class="pri" data-i="btnGen" onclick="gen()"></button><button class="ghost" data-i="btnSave" onclick="saveLead()"></button></div>
+<p class="note" data-i="spamNote"></p>
 </section>
 
-<section class="card"><h2>2 · Kết quả</h2>
+<section class="card"><h2 data-i="s2"></h2>
 <div class="score"><div class="ring" id="ring" style="--p:0"><i></i><b id="scoreNum">–</b></div>
-<div><span class="pill cold" id="verdict">Chưa chấm</span><p id="advice" style="margin:8px 0;color:var(--mut)">Điền lead bên trái rồi bấm chấm điểm. Lead ≥70 chào ngay hôm nay, 45–69 nuôi bằng demo, &lt;45 bỏ qua để dành sức.</p></div></div>
+<div><span class="pill cold" id="verdict"></span><p id="advice" style="margin:8px 0;color:var(--mut)"></p></div></div>
 <div class="tabs" id="tabs"></div>
-<div class="out" id="out">Pitch, hook và follow-up sẽ hiện ở đây…</div>
-<div class="cta"><button onclick="copyOut()">📋 Copy nội dung</button><button class="ghost" onclick="downloadPitch()">Tải .txt</button></div>
+<div class="out" id="out"></div>
+<div class="cta"><button data-i="btnCopy" onclick="copyOut()"></button><button class="ghost" data-i="btnTxt" onclick="downloadPitch()"></button></div>
 </section>
 </div>
 
-<section class="card"><h2>3 · Pipeline lead của bạn</h2>
-<p style="color:var(--mut);margin-top:0">Lưu trên trình duyệt này (localStorage). Đổi trạng thái sau mỗi lần chào; xuất CSV để backup / đưa vào bảng tính.</p>
-<div style="overflow:auto"><table><thead><tr><th>Shop</th><th>Sản phẩm</th><th>Điểm</th><th>Trạng thái</th><th></th></tr></thead><tbody id="leads"></tbody></table></div>
-<div class="cta"><button class="ghost" onclick="exportCSV()">Xuất CSV</button><button class="ghost" onclick="if(confirm('Xoá toàn bộ lead đã lưu?')){localStorage.removeItem(KEY);render()}">Xoá hết</button></div>
+<section class="card"><h2 data-i="s3"></h2>
+<p style="color:var(--mut);margin-top:0" data-i="pipeNote"></p>
+<div style="overflow:auto"><table><thead><tr><th data-i="thShop"></th><th data-i="thProduct"></th><th data-i="thScore"></th><th data-i="thStatus"></th><th></th></tr></thead><tbody id="leads"></tbody></table></div>
+<div class="cta"><button class="ghost" data-i="btnCsv" onclick="exportCSV()"></button><button class="ghost" data-i="btnClear" onclick="clearLeads()"></button></div>
 </section>
 
-<section class="card"><h2>Cách dùng để ra đơn đầu tiên</h2>
+<section class="card"><h2 data-i="howTitle"></h2>
 <ol>
-<li><b>Tìm lead có tín hiệu, không tìm lead đông:</b> shop đang chạy ads, sắp sale, comment hỏi giá nhưng video yếu.</li>
-<li><b>Chào bằng 1 ý tưởng riêng</b> cho đúng sản phẩm của họ — không gửi bảng giá trần.</li>
-<li><b>Gói thử nhỏ:</b> 1 video 8 giây 9:16, có caption, sửa 1 lần, giao 24 giờ — 5 USD. Rủi ro thấp thì dễ gật đầu.</li>
-<li><b>Follow-up có giá trị:</b> mỗi lần chạm thêm 1 hook/demo mới, không nhắn “bạn xem chưa?”.</li>
-<li><b>Chốt xong xin giới thiệu:</b> 1 khách hài lòng giới thiệu 2 shop cùng ngành đáng giá hơn 100 DM lạnh.</li>
+<li data-i="how1"></li>
+<li data-i="how2"></li>
+<li data-i="how3"></li>
+<li data-i="how4"></li>
+<li data-i="how5"></li>
 </ol></section>
-<footer>Tool miễn phí của <b>Chibi Tỉnh Bơ</b> · Video sản phẩm thử 5 USD · Design 5 USD · Bộ 5 design 10 USD · Mẫu: <a href="https://www.youtube.com/@chibitinhbo" target="_blank" rel="noopener">youtube.com/@chibitinhbo</a></footer>
-</div><div class="toast" id="toast">Đã copy ✓</div>
+<footer data-i="footer"></footer>
+</div><div class="toast" id="toast"></div>
 
 <script>
-const $=id=>document.getElementById(id), KEY='san-viec-video-leads-v1';
-let parts={}, cur='pitch', lastScore=0;
+const $=id=>document.getElementById(id), KEY='san-viec-video-leads-v1', UIKEY='san-viec-ui-lang';
+let ui=localStorage.getItem(UIKEY)||'en', parts={}, cur='pitch', lastScore=0, scored=false;
+const T={
+en:{title:'Product Video Lead Hunter — score leads, write pitches, follow up | Chibi Tỉnh Bơ',
+ desc:'Enter a shop/product → lead score, 3 tailored hooks, DM/email pitch (EN/VI) for a $5 trial product video, 3-touch follow-up and objection replies. Free, stored in your browser.',
+ badge:'CHIBI TỈNH BƠ · $5 PRODUCT VIDEOS',
+ h1:'Hunt product-video clients,<br><span>stop pitching blind.</span>',
+ sub:'Enter a real shop → the tool scores the lead, writes 3 hooks tailored to their product, a DM/email pitch in English or Vietnamese, a 3-touch follow-up sequence and objection replies. Data stays in your browser.',
+ ctaScore:'Score a lead →',ctaDemo:'See a demo',ctaSamples:'Video samples ↗',
+ kLead:'leads saved',kHot:'hot leads ≥70',kSent:'pitched',kPrice:'trial video',
+ s1:'1 · Is this lead worth pitching?',
+ fShop:'Shop / brand name *',phShop:'e.g. ABC Beauty Store',
+ fProduct:'Hero product *',phProduct:'e.g. vitamin C serum 30ml',
+ fNiche:'Niche',nBeauty:'beauty',nFashion:'fashion',nFood:'food & drink',nHome:'home goods',nTech:'tech / gadgets',nPet:'pets',nTravel:'travel / services',nOther:'other',
+ fChannel:'Pitch channel',cDm:'Instagram/TikTok DM',cEmail:'Business email',cFb:'Facebook Page',cX:'X / Twitter',cReddit:'Reddit / community',
+ fLang:'Pitch language',
+ fPain:'Visible pain point / weakness',fPainHint:'(the more specific, the easier to close)',phPain:'e.g. static photos only, no 9:16 video, weak hooks',
+ fPlus:'Product strengths',phPlus:'e.g. good price, free shipping, 4.9 reviews, on sale',
+ sig1:'Running ads / posting sales content regularly',
+ sig2:'No decent vertical 9:16 video yet (clear opportunity)',
+ sig3:'New product / sale / launch coming up',
+ sig4:'Public business email/DM — actually reachable',
+ sig5:'Mid-size: can pay, no in-house media team yet',
+ sig6:'Has used UGC / creators / AI video before',
+ sig7:'Real engagement: comments asking price, where to buy',
+ sig8:'Peak season for their niche is coming',
+ btnGen:'Score + write pitch',btnSave:'Save lead',
+ spamNote:'<b>Anti-spam rule:</b> only pitch publicly listed contacts, personalize every shop, max 3 touches then stop. Never blast identical messages.',
+ s2:'2 · Result',verdictNone:'Not scored yet',
+ adviceNone:'Fill in the lead on the left and hit score. ≥70 pitch today, 45–69 nurture with a demo, <45 skip and save your energy.',
+ outNone:'Your pitch, hooks and follow-ups will appear here…',
+ verdictHot:'🔥 Hot lead — pitch today',adviceHot:'Clear buying signals. Send the pitch with one tailored hook, close the $5 trial, follow up in 2 days if no reply.',
+ verdictWarm:'🌤️ Warm lead — nurture with a demo',adviceWarm:'There is an opening but no certainty. Send a free idea first, don’t push price; touch again when they run a sale or launch.',
+ verdictCold:'❄️ Cold lead — consider skipping',adviceCold:'Few buying signals. Only pitch if you have spare time, or find shops running ads / about to sale for a higher reply rate.',
+ tabPitch:'✉️ Pitch',tabHooks:'🎣 Hooks + script',tabFollow:'🔁 Follow-up',tabObjection:'🛡️ Objections',
+ btnCopy:'📋 Copy text',btnTxt:'Download .txt',
+ s3:'3 · Your lead pipeline',
+ pipeNote:'Stored in this browser (localStorage). Update status after each touch; export CSV to back up or open in a spreadsheet.',
+ thShop:'Shop',thProduct:'Product',thScore:'Score',thStatus:'Status',
+ btnCsv:'Export CSV',btnClear:'Delete all',confirmClear:'Delete all saved leads?',
+ noLeads:'No leads yet. Score your first lead above, then hit “Save lead”.',
+ st_not_contacted:'Not pitched',st_contacted:'Pitched',st_replied:'Replied',st_closing:'Closing',st_won:'Won 🎉',st_lost:'Declined',
+ howTitle:'How to land the first order',
+ how1:'<b>Find signal, not volume:</b> shops running ads, about to sale, comments asking price — but with weak video.',
+ how2:'<b>Lead with one tailored idea</b> for their exact product — never send a bare price list.',
+ how3:'<b>Low-risk trial:</b> one 8-second 9:16 video, captions, 1 revision, 24h delivery — $5. Low risk gets a yes.',
+ how4:'<b>Follow up with value:</b> every touch adds a new hook/demo, never “did you see my message?”.',
+ how5:'<b>Ask for referrals after closing:</b> one happy client introducing 2 shops in the niche beats 100 cold DMs.',
+ footer:'Free tool by <b>Chibi Tỉnh Bơ</b> · Trial product video $5 · Design $5 · 5 designs $10 · Samples: <a href="https://www.youtube.com/@chibitinhbo" target="_blank" rel="noopener">youtube.com/@chibitinhbo</a>',
+ toastCopied:'Copied ✓',toastScoreFirst:'Score a lead first',toastSaved:'Lead saved ✓',toastNeedShop:'Enter shop name + product first',toastNoLeads:'No leads yet',
+ demoShop:'Demo Beauty Store',demoProduct:'vitamin C serum 30ml',demoPain:'static photos only, no 9:16 video yet',demoPlus:'30% off now, 4.9-star reviews',
+ defShop:'your shop',defProduct:'your hero product'},
+vi:{title:'Săn Việc Video Sản Phẩm — chấm lead, viết pitch, follow-up | Chibi Tỉnh Bơ',
+ desc:'Nhập shop/sản phẩm → chấm điểm lead, 3 hook riêng, pitch DM/email VN-EN gói thử 5 USD, chuỗi follow-up và trả lời từ chối. Miễn phí, lưu trên trình duyệt.',
+ badge:'CHIBI TỈNH BƠ · VIDEO SẢN PHẨM 5 USD',
+ h1:'Săn việc video sản phẩm,<br><span>đừng chào mò nữa.</span>',
+ sub:'Nhập một shop thật → tool chấm điểm lead, viết 3 hook riêng cho sản phẩm của họ, pitch DM/email tiếng Việt + English, chuỗi follow-up 3 chạm và câu trả lời khi bị từ chối. Dữ liệu chỉ lưu trên trình duyệt của bạn.',
+ ctaScore:'Chấm một lead →',ctaDemo:'Xem demo mẫu',ctaSamples:'Mẫu video ↗',
+ kLead:'lead đã lưu',kHot:'lead nóng ≥70',kSent:'đã chào',kPrice:'gói video thử',
+ s1:'1 · Lead này có đáng chào không?',
+ fShop:'Tên shop / brand *',phShop:'VD: Shop mỹ phẩm ABC',
+ fProduct:'Sản phẩm chủ lực *',phProduct:'VD: serum vitamin C 30ml',
+ fNiche:'Ngành',nBeauty:'làm đẹp',nFashion:'thời trang',nFood:'ăn uống',nHome:'đồ gia dụng',nTech:'công nghệ',nPet:'thú cưng',nTravel:'du lịch / dịch vụ',nOther:'khác',
+ fChannel:'Kênh chào',cDm:'DM Instagram/TikTok',cEmail:'Email doanh nghiệp',cFb:'Facebook Page',cX:'X / Twitter',cReddit:'Reddit / cộng đồng',
+ fLang:'Ngôn ngữ pitch',
+ fPain:'Nỗi đau / điểm yếu thấy được',fPainHint:'(càng cụ thể càng dễ chốt)',phPain:'VD: toàn ảnh tĩnh, chưa có video 9:16, hook yếu',
+ fPlus:'Điểm mạnh của sản phẩm',phPlus:'VD: giá tốt, freeship, review 4.9, đang sale',
+ sig1:'Đang chạy quảng cáo / đăng bài bán hàng đều',
+ sig2:'Chưa có video dọc 9:16 tử tế (cơ hội rõ)',
+ sig3:'Có sản phẩm mới / sắp sale / ra mắt',
+ sig4:'Có email/DM doanh nghiệp công khai, liên hệ được',
+ sig5:'Quy mô vừa: đủ tiền trả, chưa có đội media riêng',
+ sig6:'Đã từng dùng UGC / creator / video AI',
+ sig7:'Tương tác thật: comment hỏi giá, mua ở đâu',
+ sig8:'Mùa cao điểm của ngành sắp tới',
+ btnGen:'Chấm điểm + viết pitch',btnSave:'Lưu lead',
+ spamNote:'<b>Luật chống spam:</b> chỉ chào nơi có liên hệ công khai, cá nhân hoá từng shop, tối đa 3 chạm rồi dừng. Không chào hàng loạt giống hệt nhau.',
+ s2:'2 · Kết quả',verdictNone:'Chưa chấm',
+ adviceNone:'Điền lead bên trái rồi bấm chấm điểm. Lead ≥70 chào ngay hôm nay, 45–69 nuôi bằng demo, <45 bỏ qua để dành sức.',
+ outNone:'Pitch, hook và follow-up sẽ hiện ở đây…',
+ verdictHot:'🔥 Lead nóng — chào hôm nay',adviceHot:'Tín hiệu mua rõ. Gửi pitch kèm 1 hook riêng, chốt gói thử 5 USD, follow-up sau 2 ngày nếu chưa trả lời.',
+ verdictWarm:'🌤️ Lead ấm — nuôi bằng demo',adviceWarm:'Có cơ hội nhưng chưa chắc. Gửi ý tưởng miễn phí trước, đừng ép giá; chạm lại khi họ sale/ra sản phẩm mới.',
+ verdictCold:'❄️ Lead lạnh — cân nhắc bỏ',adviceCold:'Ít tín hiệu mua. Chỉ chào nếu bạn rảnh, hoặc tìm shop đang chạy ads / sắp sale để tỉ lệ trả lời cao hơn.',
+ tabPitch:'✉️ Pitch',tabHooks:'🎣 Hook + kịch bản',tabFollow:'🔁 Follow-up',tabObjection:'🛡️ Bị từ chối',
+ btnCopy:'📋 Copy nội dung',btnTxt:'Tải .txt',
+ s3:'3 · Pipeline lead của bạn',
+ pipeNote:'Lưu trên trình duyệt này (localStorage). Đổi trạng thái sau mỗi lần chào; xuất CSV để backup / đưa vào bảng tính.',
+ thShop:'Shop',thProduct:'Sản phẩm',thScore:'Điểm',thStatus:'Trạng thái',
+ btnCsv:'Xuất CSV',btnClear:'Xoá hết',confirmClear:'Xoá toàn bộ lead đã lưu?',
+ noLeads:'Chưa có lead nào. Chấm lead đầu tiên ở trên rồi bấm “Lưu lead”.',
+ st_not_contacted:'Chưa chào',st_contacted:'Đã chào',st_replied:'Đã trả lời',st_closing:'Đang chốt',st_won:'Đã có đơn 🎉',st_lost:'Đã từ chối',
+ howTitle:'Cách dùng để ra đơn đầu tiên',
+ how1:'<b>Tìm lead có tín hiệu, không tìm lead đông:</b> shop đang chạy ads, sắp sale, comment hỏi giá nhưng video yếu.',
+ how2:'<b>Chào bằng 1 ý tưởng riêng</b> cho đúng sản phẩm của họ — không gửi bảng giá trần.',
+ how3:'<b>Gói thử nhỏ:</b> 1 video 8 giây 9:16, có caption, sửa 1 lần, giao 24 giờ — 5 USD. Rủi ro thấp thì dễ gật đầu.',
+ how4:'<b>Follow-up có giá trị:</b> mỗi lần chạm thêm 1 hook/demo mới, không nhắn “bạn xem chưa?”.',
+ how5:'<b>Chốt xong xin giới thiệu:</b> 1 khách hài lòng giới thiệu 2 shop cùng ngành đáng giá hơn 100 DM lạnh.',
+ footer:'Tool miễn phí của <b>Chibi Tỉnh Bơ</b> · Video sản phẩm thử 5 USD · Design 5 USD · Bộ 5 design 10 USD · Mẫu: <a href="https://www.youtube.com/@chibitinhbo" target="_blank" rel="noopener">youtube.com/@chibitinhbo</a>',
+ toastCopied:'Đã copy ✓',toastScoreFirst:'Chấm lead trước đã',toastSaved:'Đã lưu lead ✓',toastNeedShop:'Nhập tên shop + sản phẩm đã',toastNoLeads:'Chưa có lead',
+ demoShop:'Shop mỹ phẩm demo',demoProduct:'serum vitamin C 30ml',demoPain:'toàn ảnh tĩnh, chưa có video 9:16',demoPlus:'đang sale 30%, review 4.9',
+ defShop:'shop của bạn',defProduct:'sản phẩm chủ lực'}};
 const HOOKS={
-'làm đẹp':p=>[`Da xỉn màu buổi sáng? ${p} bước vào khung hình trong 1 giây đầu.`,`Đừng bôi thêm lớp nữa — xem ${p} xử lý trong 8 giây.`,`Chibi tỉnh bơ thử ${p}: mặt không cảm xúc, da thì khác hẳn.`],
-'thời trang':p=>[`Mặc lên mới biết: ${p} biến outfit thường thành outfit có chuyện.`,`3 giây đầu: tủ đồ chán. Giây thứ 4: ${p} xuất hiện.`,`Chibi thử ${p} giữa phố — người qua đường quay lại nhìn.`],
-'ăn uống':p=>[`Đói lúc nửa đêm? ${p} cứu nguy trong 8 giây.`,`Tiếng giòn đầu tiên của ${p} nghe là muốn đặt ngay.`,`Chibi cắn thử ${p}, mặt tỉnh bơ nhưng tay lấy thêm miếng nữa.`],
-'đồ gia dụng':p=>[`Việc nhà 30 phút, ${p} rút còn 8 giây trên video.`,`Trước / sau khi có ${p}: khác nhau một trời một vực.`,`Chibi lười nhất nhà cũng dùng được ${p}.`],
-'công nghệ':p=>[`${p} làm được điều này mà bạn chưa từng thử?`,`Unbox ${p} trong 3 giây, tính năng hay nhất ở giây thứ 6.`,`Chibi bấm một nút trên ${p} — cả phòng ồ lên.`],
-'thú cưng':p=>[`Boss nhà bạn sẽ phản ứng sao với ${p}?`,`${p} vừa xuất hiện, bé cưng chạy tới ngay.`,`Chibi và bé cưng tranh nhau ${p} — ai thắng?`],
-'du lịch / dịch vụ':p=>[`8 giây đưa bạn tới nơi này — ${p} bắt đầu từ khung hình đầu.`,`Đừng đặt vội, xem ${p} khác gì chỗ khác.`,`Chibi check-in ${p}: tỉnh bơ mà cảnh thì mê.`],
-'khác':p=>[`${p} giải quyết đúng một việc — và làm rất gọn.`,`3 giây đầu là vấn đề, 5 giây sau là ${p}.`,`Chibi thử ${p}: không nói nhiều, kết quả tự nói.`]};
+en:{beauty:p=>[`Dull skin in the morning? ${p} enters the frame in the first second.`,`Stop layering more products — watch ${p} handle it in 8 seconds.`,`Deadpan chibi tries ${p}: zero expression, visibly different skin.`],
+ fashion:p=>[`Try it on to believe it: ${p} turns a plain outfit into a story.`,`First 3 seconds: boring wardrobe. Second 4: ${p} appears.`,`Chibi wears ${p} downtown — strangers turn to look.`],
+ food:p=>[`Hungry at midnight? ${p} saves the night in 8 seconds.`,`The first crunch of ${p} — hear it, want it, order it.`,`Chibi takes a bite of ${p}, deadpan face, hand already reaching for more.`],
+ home:p=>[`A 30-minute chore, cut to 8 seconds with ${p}.`,`Before / after ${p}: night and day.`,`Even the laziest chibi in the house can use ${p}.`],
+ tech:p=>[`${p} can do this — and you never tried it?`,`Unboxing ${p} in 3 seconds, best feature at second 6.`,`Chibi presses one button on ${p} — the whole room gasps.`],
+ pet:p=>[`How will your boss react to ${p}?`,`${p} appears, and the little one comes running.`,`Chibi vs. the pet, fighting over ${p} — who wins?`],
+ travel:p=>[`8 seconds to take you there — ${p} starts from frame one.`,`Don’t book yet, see how ${p} is different.`,`Chibi checks in at ${p}: deadpan face, dreamy view.`],
+ other:p=>[`${p} solves exactly one problem — neatly.`,`3 seconds of problem, 5 seconds of ${p}.`,`Chibi tries ${p}: few words, results speak.`]},
+vi:{beauty:p=>[`Da xỉn màu buổi sáng? ${p} bước vào khung hình trong 1 giây đầu.`,`Đừng bôi thêm lớp nữa — xem ${p} xử lý trong 8 giây.`,`Chibi tỉnh bơ thử ${p}: mặt không cảm xúc, da thì khác hẳn.`],
+ fashion:p=>[`Mặc lên mới biết: ${p} biến outfit thường thành outfit có chuyện.`,`3 giây đầu: tủ đồ chán. Giây thứ 4: ${p} xuất hiện.`,`Chibi thử ${p} giữa phố — người qua đường quay lại nhìn.`],
+ food:p=>[`Đói lúc nửa đêm? ${p} cứu nguy trong 8 giây.`,`Tiếng giòn đầu tiên của ${p} nghe là muốn đặt ngay.`,`Chibi cắn thử ${p}, mặt tỉnh bơ nhưng tay lấy thêm miếng nữa.`],
+ home:p=>[`Việc nhà 30 phút, ${p} rút còn 8 giây trên video.`,`Trước / sau khi có ${p}: khác nhau một trời một vực.`,`Chibi lười nhất nhà cũng dùng được ${p}.`],
+ tech:p=>[`${p} làm được điều này mà bạn chưa từng thử?`,`Unbox ${p} trong 3 giây, tính năng hay nhất ở giây thứ 6.`,`Chibi bấm một nút trên ${p} — cả phòng ồ lên.`],
+ pet:p=>[`Boss nhà bạn sẽ phản ứng sao với ${p}?`,`${p} vừa xuất hiện, bé cưng chạy tới ngay.`,`Chibi và bé cưng tranh nhau ${p} — ai thắng?`],
+ travel:p=>[`8 giây đưa bạn tới nơi này — ${p} bắt đầu từ khung hình đầu.`,`Đừng đặt vội, xem ${p} khác gì chỗ khác.`,`Chibi check-in ${p}: tỉnh bơ mà cảnh thì mê.`],
+ other:p=>[`${p} giải quyết đúng một việc — và làm rất gọn.`,`3 giây đầu là vấn đề, 5 giây sau là ${p}.`,`Chibi thử ${p}: không nói nhiều, kết quả tự nói.`]}};
+const STATUSES=['not_contacted','contacted','replied','closing','won','lost'];
+const OLD_STATUS={'Chưa chào':'not_contacted','Đã chào':'contacted','Đã trả lời':'replied','Đang chốt':'closing','Đã có đơn':'won','Đã từ chối':'lost'};
+function t(k){return T[ui][k]||k}
+function applyUI(){
+ document.documentElement.lang=ui;document.title=t('title');
+ document.querySelector('meta[name=description]').content=t('desc');
+ document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=t(e.dataset.i)});
+ document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=t(e.dataset.ph)});
+ $('uiEn').classList.toggle('on',ui==='en');$('uiVi').classList.toggle('on',ui==='vi');
+ if(!scored){$('verdict').textContent=t('verdictNone');$('advice').textContent=t('adviceNone');$('out').textContent=t('outNone')}
+ render();
+}
+function setUI(l){ui=l;localStorage.setItem(UIKEY,l);$('lang').value=l;applyUI();if(scored)gen()}
 function val(id){return $(id).value.trim()}
 function score(){let s=0;document.querySelectorAll('#signals input:checked').forEach(c=>s+=+c.value);
  if(val('pain'))s+=6; if(val('plus'))s+=6; return Math.min(100,s)}
 function gen(){
- const shop=val('shop')||'shop của bạn', product=val('product')||'sản phẩm chủ lực', niche=$('niche').value,
- pain=val('pain'), plus=val('plus'), en=$('lang').value==='en', ch=$('channel').value;
- lastScore=score();
+ const shop=val('shop')||t('defShop'), product=val('product')||t('defProduct'), niche=$('niche').value,
+ pain=val('pain'), plus=val('plus'), en=$('lang').value==='en';
+ scored=true; lastScore=score();
  $('ring').style.setProperty('--p',lastScore); $('scoreNum').textContent=lastScore;
  const v=$('verdict');
- if(lastScore>=70){v.className='pill hot';v.textContent='🔥 Lead nóng — chào hôm nay';$('advice').textContent='Tín hiệu mua rõ. Gửi pitch kèm 1 hook riêng, chốt gói thử 5 USD, follow-up sau 2 ngày nếu chưa trả lời.'}
- else if(lastScore>=45){v.className='pill warm';v.textContent='🌤️ Lead ấm — nuôi bằng demo';$('advice').textContent='Có cơ hội nhưng chưa chắc. Gửi ý tưởng miễn phí trước, đừng ép giá; chạm lại khi họ sale/ra sản phẩm mới.'}
- else{v.className='pill cold';v.textContent='❄️ Lead lạnh — cân nhắc bỏ';$('advice').textContent='Ít tín hiệu mua. Chỉ chào nếu bạn rảnh, hoặc tìm shop đang chạy ads / sắp sale để tỉ lệ trả lời cao hơn.'}
- const hooks=HOOKS[niche](product);
- const painLine=pain?` Em để ý ${shop} đang ${pain} — đúng chỗ video ngắn xử lý tốt nhất.`:'';
- const plusLine=plus?` Điểm mạnh “${plus}” mà lên video 9:16 thì rất dễ dừng ngón tay người xem.`:'';
+ if(lastScore>=70){v.className='pill hot';v.textContent=t('verdictHot');$('advice').textContent=t('adviceHot')}
+ else if(lastScore>=45){v.className='pill warm';v.textContent=t('verdictWarm');$('advice').textContent=t('adviceWarm')}
+ else{v.className='pill cold';v.textContent=t('verdictCold');$('advice').textContent=t('adviceCold')}
+ const hooks=HOOKS[en?'en':'vi'][niche](product);
+ const nicheLabel=T[en?'en':'vi']['n'+niche[0].toUpperCase()+niche.slice(1)];
+ const painLine=pain?(en?` I noticed ${shop} currently has ${pain} — exactly what short video fixes best.`:` Em để ý ${shop} đang ${pain} — đúng chỗ video ngắn xử lý tốt nhất.`):'';
+ const plusLine=plus?(en?` Your strength “${plus}” on a 9:16 video would stop thumbs fast.`:` Điểm mạnh “${plus}” mà lên video 9:16 thì rất dễ dừng ngón tay người xem.`):'';
  parts={
  pitch: en?
-`Hi ${shop} team — I make 8-second vertical product videos with a deadpan chibi character (samples: youtube.com/@chibitinhbo).
+`Hi ${shop} team — I make 8-second vertical product videos with a deadpan chibi character (samples: youtube.com/@chibitinhbo).${painLine}${plusLine}
 
 One idea for ${product}: “${hooks[0]}”
 
@@ -130,45 +259,50 @@ Want me to mock this one up for ${product}?`:
 Gói thử: 1 video có caption, sửa 1 lần, giao trong 24 giờ — chỉ 5 USD. Hiệu quả thì làm tiếp, không thì anh/chị gần như không rủi ro gì.
 
 Em dựng thử bản này cho ${product} nhé?`,
- hooks:`3 HOOK RIÊNG CHO ${product.toUpperCase()} (${niche})\n\n1. ${hooks[0]}\n2. ${hooks[1]}\n3. ${hooks[2]}\n\nKịch bản 8 giây:\n0–1s: vấn đề / biến cố hiện ngay khung đầu\n1–5s: chibi dùng ${product}, hành động rõ, không thoại\n5–7s: kết quả + biểu cảm tỉnh bơ (điểm nhớ thương hiệu)\n7–8s: tên sản phẩm + giá/ưu đãi + CTA “nhắn shop”\n\nCaption gợi ý: ${product} — xem 8 giây là hiểu. Nhắn shop để đặt hàng 👇 #${niche.replace(/[^a-zA-ZÀ-ỹ0-9]/g,'')} #videoSanPham #chibi`,
+ hooks: en?
+`3 TAILORED HOOKS FOR ${product.toUpperCase()} (${nicheLabel})\n\n1. ${hooks[0]}\n2. ${hooks[1]}\n3. ${hooks[2]}\n\n8-second script:\n0–1s: problem / incident right in frame one\n1–5s: chibi uses ${product}, clear action, no dialogue\n5–7s: result + deadpan expression (brand memory point)\n7–8s: product name + price/offer + CTA “message the shop”\n\nCaption idea: ${product} — 8 seconds and you get it. Message the shop to order 👇 #${niche} #ProductVideo #chibi`:
+`3 HOOK RIÊNG CHO ${product.toUpperCase()} (${nicheLabel})\n\n1. ${hooks[0]}\n2. ${hooks[1]}\n3. ${hooks[2]}\n\nKịch bản 8 giây:\n0–1s: vấn đề / biến cố hiện ngay khung đầu\n1–5s: chibi dùng ${product}, hành động rõ, không thoại\n5–7s: kết quả + biểu cảm tỉnh bơ (điểm nhớ thương hiệu)\n7–8s: tên sản phẩm + giá/ưu đãi + CTA “nhắn shop”\n\nCaption gợi ý: ${product} — xem 8 giây là hiểu. Nhắn shop để đặt hàng 👇 #${niche} #videoSanPham #chibi`,
  follow: en?
 `TOUCH 1 (today): pitch above + 1 sample link.\n\nTOUCH 2 (+2 days, add value): “One more angle for ${product}: ${hooks[1]} Happy to make the $5 trial this week.”\n\nTOUCH 3 (+5 days, polite close): “Should I close the loop on the ${product} video, or keep the idea for your next launch?”\n\nNo reply after touch 3 → stop. Note the date, revisit next season.`:
 `CHẠM 1 (hôm nay): pitch ở tab Pitch + 1 link mẫu.\n\nCHẠM 2 (+2 ngày, thêm giá trị): “Em nghĩ thêm một góc nữa cho ${product}: ${hooks[1]} Tuần này em còn slot làm bản thử 5 USD ạ.”\n\nCHẠM 3 (+5 ngày, chốt lịch sự): “Em đóng vòng ý tưởng video ${product} nhé, hay giữ lại cho đợt ra mắt/sale tới của ${shop} ạ?”\n\nKhông trả lời sau chạm 3 → dừng, ghi ngày, mùa sau quay lại.`,
  objection: en?
 `“Too expensive” → “That's why the trial is $5 for one finished video — judge the result, not the promise.”\n“No budget” → “No problem. Want the free hook list for ${product} anyway? Use it whenever you're ready.”\n“We do it in-house” → “Great — this is just one extra angle your team doesn't have to shoot. $5 test, keep it only if it beats your current creative.”\n“Send portfolio” → samples youtube.com/@chibitinhbo + the hook idea above, tailored to ${product}.`:
 `“Đắt quá” → “Vì vậy gói thử mới chỉ 5 USD cho 1 video hoàn chỉnh — anh/chị đánh giá kết quả thật, không phải lời hứa.”\n“Chưa có ngân sách” → “Dạ không sao. Em gửi tặng danh sách hook cho ${product}, khi nào cần anh/chị dùng ạ.”\n“Bên anh/chị tự làm” → “Dạ tốt ạ — đây chỉ là thêm 1 góc sáng tạo đội mình không phải quay. Thử 5 USD, hơn video hiện tại thì giữ.”\n“Gửi mẫu xem” → link youtube.com/@chibitinhbo + hook riêng cho ${product} ở trên.`};
- renderTabs(); show('pitch');
+ renderTabs(); show(cur in parts?cur:'pitch');
 }
-function renderTabs(){const names={pitch:'✉️ Pitch',hooks:'🎣 Hook + kịch bản',follow:'🔁 Follow-up',objection:'🛡️ Bị từ chối'};
+function renderTabs(){const names={pitch:t('tabPitch'),hooks:t('tabHooks'),follow:t('tabFollow'),objection:t('tabObjection')};
  $('tabs').innerHTML=Object.keys(parts).map(k=>`<button class="${k===cur?'on':''}" onclick="show('${k}')">${names[k]}</button>`).join('')}
 function show(k){cur=k;$('out').textContent=parts[k]||'';renderTabs()}
-function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1600)}
-async function copyOut(){if(!parts[cur])return toast('Chấm lead trước đã');await navigator.clipboard.writeText(parts[cur]);toast('Đã copy ✓')}
-function downloadPitch(){if(!parts.pitch)return toast('Chấm lead trước đã');
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1600)}
+async function copyOut(){if(!parts[cur])return toast(t('toastScoreFirst'));await navigator.clipboard.writeText(parts[cur]);toast(t('toastCopied'))}
+function downloadPitch(){if(!parts.pitch)return toast(t('toastScoreFirst'));
  const blob=new Blob([Object.values(parts).join('\n\n---\n\n')],{type:'text/plain;charset=utf-8'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pitch-'+(val('shop')||'lead').replace(/\s+/g,'-')+'.txt';a.click()}
-function leads(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
-function saveLead(){if(!val('shop')||!val('product'))return toast('Nhập tên shop + sản phẩm đã');
+function leads(){try{const L=JSON.parse(localStorage.getItem(KEY))||[];
+ L.forEach(x=>{if(OLD_STATUS[x.status])x.status=OLD_STATUS[x.status]});return L}catch(e){return[]}}
+function saveLead(){if(!val('shop')||!val('product'))return toast(t('toastNeedShop'));
  if(!parts.pitch)gen();
- const L=leads();L.unshift({shop:val('shop'),product:val('product'),niche:$('niche').value,channel:$('channel').value,score:lastScore,status:'Chưa chào',date:new Date().toISOString().slice(0,10)});
- localStorage.setItem(KEY,JSON.stringify(L));render();toast('Đã lưu lead ✓')}
+ const L=leads();L.unshift({shop:val('shop'),product:val('product'),niche:$('niche').value,channel:$('channel').value,score:lastScore,status:'not_contacted',date:new Date().toISOString().slice(0,10)});
+ localStorage.setItem(KEY,JSON.stringify(L));render();toast(t('toastSaved'))}
 function setStatus(i,s){const L=leads();L[i].status=s;localStorage.setItem(KEY,JSON.stringify(L));render()}
 function delLead(i){const L=leads();L.splice(i,1);localStorage.setItem(KEY,JSON.stringify(L));render()}
+function clearLeads(){if(confirm(t('confirmClear'))){localStorage.removeItem(KEY);render()}}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function render(){const L=leads();
  $('kLead').textContent=L.length;$('kHot').textContent=L.filter(x=>x.score>=70).length;
- $('kSent').textContent=L.filter(x=>x.status!=='Chưa chào').length;
+ $('kSent').textContent=L.filter(x=>x.status!=='not_contacted').length;
  $('leads').innerHTML=L.length?L.map((x,i)=>`<tr><td><b>${esc(x.shop)}</b><br><small>${esc(x.channel)} · ${esc(x.date)}</small></td><td>${esc(x.product)}</td>
  <td><span class="pill ${x.score>=70?'hot':x.score>=45?'warm':'cold'}">${x.score}</span></td>
- <td><select onchange="setStatus(${i},this.value)">${['Chưa chào','Đã chào','Đã trả lời','Đang chốt','Đã có đơn','Đã từ chối'].map(s=>`<option ${s===x.status?'selected':''}>${s}</option>`).join('')}</select></td>
+ <td><select onchange="setStatus(${i},this.value)">${STATUSES.map(s=>`<option value="${s}" ${s===x.status?'selected':''}>${t('st_'+s)}</option>`).join('')}</select></td>
  <td><button class="ghost" onclick="delLead(${i})">✕</button></td></tr>`).join('')
- :'<tr><td colspan="5" style="color:var(--mut)">Chưa có lead nào. Chấm lead đầu tiên ở trên rồi bấm “Lưu lead”.</td></tr>'}
-function exportCSV(){const L=leads();if(!L.length)return toast('Chưa có lead');
+ :`<tr><td colspan="5" style="color:var(--mut)">${t('noLeads')}</td></tr>`}
+function exportCSV(){const L=leads();if(!L.length)return toast(t('toastNoLeads'));
  const csv='shop,product,niche,channel,score,status,date\n'+L.map(x=>[x.shop,x.product,x.niche,x.channel,x.score,x.status,x.date].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='leads-video-san-pham.csv';a.click()}
-function demo(){$('shop').value='Shop mỹ phẩm demo';$('product').value='serum vitamin C 30ml';$('niche').value='làm đẹp';
- $('pain').value='toàn ảnh tĩnh, chưa có video 9:16';$('plus').value='đang sale 30%, review 4.9';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='product-video-leads.csv';a.click()}
+function demo(){$('shop').value=t('demoShop');$('product').value=t('demoProduct');$('niche').value='beauty';
+ $('pain').value=t('demoPain');$('plus').value=t('demoPlus');
  document.querySelectorAll('#signals input').forEach((c,i)=>c.checked=i<5);gen();
  document.querySelector('.score').scrollIntoView({behavior:'smooth',block:'center'})}
-render();
+$('lang').value=ui;
+applyUI();
 </script></body></html>
