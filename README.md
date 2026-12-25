@@ -1,7 +1,7 @@
 # Product Video Lead Hunter
 
 Free tool by Chibi Tỉnh Bơ: score shop leads, write DM/email pitches
-(English/Vietnamese) for a $5 trial product video, get 3 tailored hooks per
+(English/Vietnamese) for a $4 trial longer product video, get 3 tailored hooks per
 niche, an 8-second script, a 3-touch follow-up sequence, objection replies,
 and a lead pipeline stored in your browser (localStorage) with CSV export.
 
@@ -23,7 +23,7 @@ leads and pitching the right way:
    Score ≥70 pitch today, <45 skip.
 2. **Lead with one tailored idea** for their exact product, never a bare
    price list.
-3. **Low-risk trial**: one 8s 9:16 video, captions, 1 revision, 24h — $5.
+3. **Low-risk trial**: one longer 9:16 video, captions, 1 revision, 24h — $4.
 4. **Follow up with value** (new hook/demo), max 3 touches then stop —
    anti-spam.
 5. **Measurable pipeline**: lead statuses + CSV, so reply rate can improve.
@@ -35,7 +35,7 @@ leads and pitching the right way:
 Open `index.html` in a browser (or the GitHub Pages link above).
 No data is sent anywhere; leads live in your browser's localStorage.
 
-Current prices: trial video $5 · design $5 · 5 designs $10.
+Current prices: trial video $4 · design $5 · 5 designs $10.
 Samples: https://www.youtube.com/@chibitinhbo
 
 ---
@@ -43,7 +43,7 @@ Samples: https://www.youtube.com/@chibitinhbo
 ## Tiếng Việt
 
 Tool miễn phí của Chibi Tỉnh Bơ: chấm điểm lead shop, viết pitch DM/email
-(EN/VI) cho gói video sản phẩm thử 5 USD, 3 hook riêng theo ngành, kịch bản
+(EN/VI) cho gói video sản phẩm thử 4 USD (video dài hơn), 3 hook riêng theo ngành, kịch bản
 8 giây, chuỗi follow-up 3 chạm, câu trả lời khi bị từ chối, và pipeline lead
 lưu trên trình duyệt (localStorage) + xuất CSV.
 
@@ -51,5 +51,5 @@ Giao diện **tiếng Anh mặc định**, bấm nút **Tiếng Việt** góc tr
 để chuyển; lựa chọn được ghi nhớ, ngôn ngữ pitch đi theo giao diện và đổi
 được cho từng lead.
 
-Giá hiện hành: video thử 5 USD · design 5 USD · bộ 5 design 10 USD.
+Giá hiện hành: video thử 4 USD · design 5 USD · bộ 5 design 10 USD.
 Mẫu: https://www.youtube.com/@chibitinhbo

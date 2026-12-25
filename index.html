@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Product Video Lead Hunter — score leads, write pitches, follow up | Chibi Tỉnh Bơ</title>
-<meta name="description" content="Enter a shop/product → lead score, 3 tailored hooks, DM/email pitch (EN/VI) for a $5 trial product video, 3-touch follow-up and objection replies. Free, stored in your browser.">
+<meta name="description" content="Enter a shop/product → lead score, 3 tailored hooks, DM/email pitch (EN/VI) for a $4 trial longer product video, 3-touch follow-up and objection replies. Free, stored in your browser.">
 <style>
 :root{--ink:#191423;--mut:#655d73;--bg:#fff8f1;--card:#fff;--line:#eadfd2;--pink:#ff5d8f;--vio:#7c3aed;--amber:#f59e0b;--ok:#0f766e;--bad:#b91c1c}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(900px 420px at 15% -5%,#ffe3ee,transparent),radial-gradient(800px 400px at 95% 0,#e9e2ff,transparent),var(--bg);line-height:1.55}
@@ -41,7 +41,7 @@ footer{color:var(--mut);font-size:14px;margin-top:28px}a{color:var(--vio)}
 <div class="cta"><button class="pri" data-i="ctaScore" onclick="document.getElementById('shop').focus()"></button>
 <button class="ghost" data-i="ctaDemo" onclick="demo()"></button>
 <a href="https://www.youtube.com/@chibitinhbo" target="_blank" rel="noopener"><button class="ghost" data-i="ctaSamples"></button></a></div>
-<div class="kpis"><div class="kpi"><b id="kLead">0</b><span data-i="kLead"></span></div><div class="kpi"><b id="kHot">0</b><span data-i="kHot"></span></div><div class="kpi"><b id="kSent">0</b><span data-i="kSent"></span></div><div class="kpi"><b>$5</b><span data-i="kPrice"></span></div></div>
+<div class="kpis"><div class="kpi"><b id="kLead">0</b><span data-i="kLead"></span></div><div class="kpi"><b id="kHot">0</b><span data-i="kHot"></span></div><div class="kpi"><b id="kSent">0</b><span data-i="kSent"></span></div><div class="kpi"><b>$4</b><span data-i="kPrice"></span></div></div>
 </header>
 
 <div class="grid">
@@ -100,8 +100,8 @@ const $=id=>document.getElementById(id), KEY='san-viec-video-leads-v1', UIKEY='s
 let ui=localStorage.getItem(UIKEY)||'en', parts={}, cur='pitch', lastScore=0, scored=false;
 const T={
 en:{title:'Product Video Lead Hunter — score leads, write pitches, follow up | Chibi Tỉnh Bơ',
- desc:'Enter a shop/product → lead score, 3 tailored hooks, DM/email pitch (EN/VI) for a $5 trial product video, 3-touch follow-up and objection replies. Free, stored in your browser.',
- badge:'CHIBI TỈNH BƠ · $5 PRODUCT VIDEOS',
+ desc:'Enter a shop/product → lead score, 3 tailored hooks, DM/email pitch (EN/VI) for a $4 trial longer product video, 3-touch follow-up and objection replies. Free, stored in your browser.',
+ badge:'CHIBI TỈNH BƠ · $4 PRODUCT VIDEOS',
  h1:'Hunt product-video clients,<br><span>stop pitching blind.</span>',
  sub:'Enter a real shop → the tool scores the lead, writes 3 hooks tailored to their product, a DM/email pitch in English or Vietnamese, a 3-touch follow-up sequence and objection replies. Data stays in your browser.',
  ctaScore:'Score a lead →',ctaDemo:'See a demo',ctaSamples:'Video samples ↗',
@@ -127,7 +127,7 @@ en:{title:'Product Video Lead Hunter — score leads, write pitches, follow up |
  s2:'2 · Result',verdictNone:'Not scored yet',
  adviceNone:'Fill in the lead on the left and hit score. ≥70 pitch today, 45–69 nurture with a demo, <45 skip and save your energy.',
  outNone:'Your pitch, hooks and follow-ups will appear here…',
- verdictHot:'🔥 Hot lead — pitch today',adviceHot:'Clear buying signals. Send the pitch with one tailored hook, close the $5 trial, follow up in 2 days if no reply.',
+ verdictHot:'🔥 Hot lead — pitch today',adviceHot:'Clear buying signals. Send the pitch with one tailored hook, close the $4 trial, follow up in 2 days if no reply.',
  verdictWarm:'🌤️ Warm lead — nurture with a demo',adviceWarm:'There is an opening but no certainty. Send a free idea first, don’t push price; touch again when they run a sale or launch.',
  verdictCold:'❄️ Cold lead — consider skipping',adviceCold:'Few buying signals. Only pitch if you have spare time, or find shops running ads / about to sale for a higher reply rate.',
  tabPitch:'✉️ Pitch',tabHooks:'🎣 Hooks + script',tabFollow:'🔁 Follow-up',tabObjection:'🛡️ Objections',
@@ -141,16 +141,16 @@ en:{title:'Product Video Lead Hunter — score leads, write pitches, follow up |
  howTitle:'How to land the first order',
  how1:'<b>Find signal, not volume:</b> shops running ads, about to sale, comments asking price — but with weak video.',
  how2:'<b>Lead with one tailored idea</b> for their exact product — never send a bare price list.',
- how3:'<b>Low-risk trial:</b> one 8-second 9:16 video, captions, 1 revision, 24h delivery — $5. Low risk gets a yes.',
+ how3:'<b>Low-risk trial:</b> one longer 9:16 video (beyond the old 8-second trial), captions, 1 revision, 24h delivery — $4. Low risk gets a yes.',
  how4:'<b>Follow up with value:</b> every touch adds a new hook/demo, never “did you see my message?”.',
  how5:'<b>Ask for referrals after closing:</b> one happy client introducing 2 shops in the niche beats 100 cold DMs.',
- footer:'Free tool by <b>Chibi Tỉnh Bơ</b> · Trial product video $5 · Design $5 · 5 designs $10 · Samples: <a href="https://www.youtube.com/@chibitinhbo" target="_blank" rel="noopener">youtube.com/@chibitinhbo</a>',
+ footer:'Free tool by <b>Chibi Tỉnh Bơ</b> · Trial longer product video $4 · Design $5 · 5 designs $10 · Samples: <a href="https://www.youtube.com/@chibitinhbo" target="_blank" rel="noopener">youtube.com/@chibitinhbo</a>',
  toastCopied:'Copied ✓',toastScoreFirst:'Score a lead first',toastSaved:'Lead saved ✓',toastNeedShop:'Enter shop name + product first',toastNoLeads:'No leads yet',
  demoShop:'Demo Beauty Store',demoProduct:'vitamin C serum 30ml',demoPain:'static photos only, no 9:16 video yet',demoPlus:'30% off now, 4.9-star reviews',
  defShop:'your shop',defProduct:'your hero product'},
 vi:{title:'Săn Việc Video Sản Phẩm — chấm lead, viết pitch, follow-up | Chibi Tỉnh Bơ',
- desc:'Nhập shop/sản phẩm → chấm điểm lead, 3 hook riêng, pitch DM/email VN-EN gói thử 5 USD, chuỗi follow-up và trả lời từ chối. Miễn phí, lưu trên trình duyệt.',
- badge:'CHIBI TỈNH BƠ · VIDEO SẢN PHẨM 5 USD',
+ desc:'Nhập shop/sản phẩm → chấm điểm lead, 3 hook riêng, pitch DM/email VN-EN gói thử 4 USD, chuỗi follow-up và trả lời từ chối. Miễn phí, lưu trên trình duyệt.',
+ badge:'CHIBI TỈNH BƠ · VIDEO SẢN PHẨM 4 USD',
  h1:'Săn việc video sản phẩm,<br><span>đừng chào mò nữa.</span>',
  sub:'Nhập một shop thật → tool chấm điểm lead, viết 3 hook riêng cho sản phẩm của họ, pitch DM/email tiếng Việt + English, chuỗi follow-up 3 chạm và câu trả lời khi bị từ chối. Dữ liệu chỉ lưu trên trình duyệt của bạn.',
  ctaScore:'Chấm một lead →',ctaDemo:'Xem demo mẫu',ctaSamples:'Mẫu video ↗',
@@ -176,7 +176,7 @@ vi:{title:'Săn Việc Video Sản Phẩm — chấm lead, viết pitch, follow-
  s2:'2 · Kết quả',verdictNone:'Chưa chấm',
  adviceNone:'Điền lead bên trái rồi bấm chấm điểm. Lead ≥70 chào ngay hôm nay, 45–69 nuôi bằng demo, <45 bỏ qua để dành sức.',
  outNone:'Pitch, hook và follow-up sẽ hiện ở đây…',
- verdictHot:'🔥 Lead nóng — chào hôm nay',adviceHot:'Tín hiệu mua rõ. Gửi pitch kèm 1 hook riêng, chốt gói thử 5 USD, follow-up sau 2 ngày nếu chưa trả lời.',
+ verdictHot:'🔥 Lead nóng — chào hôm nay',adviceHot:'Tín hiệu mua rõ. Gửi pitch kèm 1 hook riêng, chốt gói thử 4 USD, follow-up sau 2 ngày nếu chưa trả lời.',
  verdictWarm:'🌤️ Lead ấm — nuôi bằng demo',adviceWarm:'Có cơ hội nhưng chưa chắc. Gửi ý tưởng miễn phí trước, đừng ép giá; chạm lại khi họ sale/ra sản phẩm mới.',
  verdictCold:'❄️ Lead lạnh — cân nhắc bỏ',adviceCold:'Ít tín hiệu mua. Chỉ chào nếu bạn rảnh, hoặc tìm shop đang chạy ads / sắp sale để tỉ lệ trả lời cao hơn.',
  tabPitch:'✉️ Pitch',tabHooks:'🎣 Hook + kịch bản',tabFollow:'🔁 Follow-up',tabObjection:'🛡️ Bị từ chối',
@@ -190,10 +190,10 @@ vi:{title:'Săn Việc Video Sản Phẩm — chấm lead, viết pitch, follow-
  howTitle:'Cách dùng để ra đơn đầu tiên',
  how1:'<b>Tìm lead có tín hiệu, không tìm lead đông:</b> shop đang chạy ads, sắp sale, comment hỏi giá nhưng video yếu.',
  how2:'<b>Chào bằng 1 ý tưởng riêng</b> cho đúng sản phẩm của họ — không gửi bảng giá trần.',
- how3:'<b>Gói thử nhỏ:</b> 1 video 8 giây 9:16, có caption, sửa 1 lần, giao 24 giờ — 5 USD. Rủi ro thấp thì dễ gật đầu.',
+ how3:'<b>Gói thử nhỏ:</b> 1 video 9:16 dài hơn bản thử 8 giây cũ, có caption, sửa 1 lần, giao 24 giờ — 4 USD. Rủi ro thấp thì dễ gật đầu.',
  how4:'<b>Follow-up có giá trị:</b> mỗi lần chạm thêm 1 hook/demo mới, không nhắn “bạn xem chưa?”.',
  how5:'<b>Chốt xong xin giới thiệu:</b> 1 khách hài lòng giới thiệu 2 shop cùng ngành đáng giá hơn 100 DM lạnh.',
- footer:'Tool miễn phí của <b>Chibi Tỉnh Bơ</b> · Video sản phẩm thử 5 USD · Design 5 USD · Bộ 5 design 10 USD · Mẫu: <a href="https://www.youtube.com/@chibitinhbo" target="_blank" rel="noopener">youtube.com/@chibitinhbo</a>',
+ footer:'Tool miễn phí của <b>Chibi Tỉnh Bơ</b> · Video sản phẩm thử dài hơn 4 USD · Design 5 USD · Bộ 5 design 10 USD · Mẫu: <a href="https://www.youtube.com/@chibitinhbo" target="_blank" rel="noopener">youtube.com/@chibitinhbo</a>',
  toastCopied:'Đã copy ✓',toastScoreFirst:'Chấm lead trước đã',toastSaved:'Đã lưu lead ✓',toastNeedShop:'Nhập tên shop + sản phẩm đã',toastNoLeads:'Chưa có lead',
  demoShop:'Shop mỹ phẩm demo',demoProduct:'serum vitamin C 30ml',demoPain:'toàn ảnh tĩnh, chưa có video 9:16',demoPlus:'đang sale 30%, review 4.9',
  defShop:'shop của bạn',defProduct:'sản phẩm chủ lực'}};
@@ -249,25 +249,25 @@ function gen(){
 
 One idea for ${product}: “${hooks[0]}”
 
-Trial offer: 1 video, 9:16, captions included, 1 revision, delivered in 24h — $5. If it performs, we scale; if not, you risk almost nothing.
+Trial offer: 1 longer video, 9:16, captions included, 1 revision, delivered in 24h — $4. If it performs, we scale; if not, you risk almost nothing.
 
 Want me to mock this one up for ${product}?`:
 `Chào ${shop}, em làm video sản phẩm 8 giây dọc 9:16 với nhân vật chibi tỉnh bơ (mẫu: youtube.com/@chibitinhbo).${painLine}${plusLine}
 
 Ý tưởng riêng cho ${product}: “${hooks[0]}”
 
-Gói thử: 1 video có caption, sửa 1 lần, giao trong 24 giờ — chỉ 5 USD. Hiệu quả thì làm tiếp, không thì anh/chị gần như không rủi ro gì.
+Gói thử: 1 video dài hơn, có caption, sửa 1 lần, giao trong 24 giờ — chỉ 4 USD. Hiệu quả thì làm tiếp, không thì anh/chị gần như không rủi ro gì.
 
 Em dựng thử bản này cho ${product} nhé?`,
  hooks: en?
 `3 TAILORED HOOKS FOR ${product.toUpperCase()} (${nicheLabel})\n\n1. ${hooks[0]}\n2. ${hooks[1]}\n3. ${hooks[2]}\n\n8-second script:\n0–1s: problem / incident right in frame one\n1–5s: chibi uses ${product}, clear action, no dialogue\n5–7s: result + deadpan expression (brand memory point)\n7–8s: product name + price/offer + CTA “message the shop”\n\nCaption idea: ${product} — 8 seconds and you get it. Message the shop to order 👇 #${niche} #ProductVideo #chibi`:
 `3 HOOK RIÊNG CHO ${product.toUpperCase()} (${nicheLabel})\n\n1. ${hooks[0]}\n2. ${hooks[1]}\n3. ${hooks[2]}\n\nKịch bản 8 giây:\n0–1s: vấn đề / biến cố hiện ngay khung đầu\n1–5s: chibi dùng ${product}, hành động rõ, không thoại\n5–7s: kết quả + biểu cảm tỉnh bơ (điểm nhớ thương hiệu)\n7–8s: tên sản phẩm + giá/ưu đãi + CTA “nhắn shop”\n\nCaption gợi ý: ${product} — xem 8 giây là hiểu. Nhắn shop để đặt hàng 👇 #${niche} #videoSanPham #chibi`,
  follow: en?
-`TOUCH 1 (today): pitch above + 1 sample link.\n\nTOUCH 2 (+2 days, add value): “One more angle for ${product}: ${hooks[1]} Happy to make the $5 trial this week.”\n\nTOUCH 3 (+5 days, polite close): “Should I close the loop on the ${product} video, or keep the idea for your next launch?”\n\nNo reply after touch 3 → stop. Note the date, revisit next season.`:
-`CHẠM 1 (hôm nay): pitch ở tab Pitch + 1 link mẫu.\n\nCHẠM 2 (+2 ngày, thêm giá trị): “Em nghĩ thêm một góc nữa cho ${product}: ${hooks[1]} Tuần này em còn slot làm bản thử 5 USD ạ.”\n\nCHẠM 3 (+5 ngày, chốt lịch sự): “Em đóng vòng ý tưởng video ${product} nhé, hay giữ lại cho đợt ra mắt/sale tới của ${shop} ạ?”\n\nKhông trả lời sau chạm 3 → dừng, ghi ngày, mùa sau quay lại.`,
+`TOUCH 1 (today): pitch above + 1 sample link.\n\nTOUCH 2 (+2 days, add value): “One more angle for ${product}: ${hooks[1]} Happy to make the $4 longer trial this week.”\n\nTOUCH 3 (+5 days, polite close): “Should I close the loop on the ${product} video, or keep the idea for your next launch?”\n\nNo reply after touch 3 → stop. Note the date, revisit next season.`:
+`CHẠM 1 (hôm nay): pitch ở tab Pitch + 1 link mẫu.\n\nCHẠM 2 (+2 ngày, thêm giá trị): “Em nghĩ thêm một góc nữa cho ${product}: ${hooks[1]} Tuần này em còn slot làm bản thử dài hơn 4 USD ạ.”\n\nCHẠM 3 (+5 ngày, chốt lịch sự): “Em đóng vòng ý tưởng video ${product} nhé, hay giữ lại cho đợt ra mắt/sale tới của ${shop} ạ?”\n\nKhông trả lời sau chạm 3 → dừng, ghi ngày, mùa sau quay lại.`,
  objection: en?
-`“Too expensive” → “That's why the trial is $5 for one finished video — judge the result, not the promise.”\n“No budget” → “No problem. Want the free hook list for ${product} anyway? Use it whenever you're ready.”\n“We do it in-house” → “Great — this is just one extra angle your team doesn't have to shoot. $5 test, keep it only if it beats your current creative.”\n“Send portfolio” → samples youtube.com/@chibitinhbo + the hook idea above, tailored to ${product}.`:
-`“Đắt quá” → “Vì vậy gói thử mới chỉ 5 USD cho 1 video hoàn chỉnh — anh/chị đánh giá kết quả thật, không phải lời hứa.”\n“Chưa có ngân sách” → “Dạ không sao. Em gửi tặng danh sách hook cho ${product}, khi nào cần anh/chị dùng ạ.”\n“Bên anh/chị tự làm” → “Dạ tốt ạ — đây chỉ là thêm 1 góc sáng tạo đội mình không phải quay. Thử 5 USD, hơn video hiện tại thì giữ.”\n“Gửi mẫu xem” → link youtube.com/@chibitinhbo + hook riêng cho ${product} ở trên.`};
+`“Too expensive” → “That's why the trial is $4 for one finished longer video — judge the result, not the promise.”\n“No budget” → “No problem. Want the free hook list for ${product} anyway? Use it whenever you're ready.”\n“We do it in-house” → “Great — this is just one extra angle your team doesn't have to shoot. $4 test, keep it only if it beats your current creative.”\n“Send portfolio” → samples youtube.com/@chibitinhbo + the hook idea above, tailored to ${product}.`:
+`“Đắt quá” → “Vì vậy gói thử mới chỉ 4 USD cho 1 video dài hơn hoàn chỉnh — anh/chị đánh giá kết quả thật, không phải lời hứa.”\n“Chưa có ngân sách” → “Dạ không sao. Em gửi tặng danh sách hook cho ${product}, khi nào cần anh/chị dùng ạ.”\n“Bên anh/chị tự làm” → “Dạ tốt ạ — đây chỉ là thêm 1 góc sáng tạo đội mình không phải quay. Thử 4 USD, hơn video hiện tại thì giữ.”\n“Gửi mẫu xem” → link youtube.com/@chibitinhbo + hook riêng cho ${product} ở trên.`};
  renderTabs(); show(cur in parts?cur:'pitch');
 }
 function renderTabs(){const names={pitch:t('tabPitch'),hooks:t('tabHooks'),follow:t('tabFollow'),objection:t('tabObjection')};
